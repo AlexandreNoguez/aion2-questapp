@@ -46,6 +46,7 @@ export function EquipmentGallery({ profile }: { profile: CharacterProfile }) {
       if (!items.length) return null;
       return <Box component="section" key={group.id} aria-labelledby={`gear-${group.id}`} sx={{ mt: 3 }}>
         <Typography id={`gear-${group.id}`} component="h3" variant="h6" fontWeight={850}>{group.label} <Box component="span" sx={{ color: "text.secondary", fontWeight: 500, fontSize: 14 }}>· {items.length}</Box></Typography>
+        {group.id === "arcana" && <Typography variant="body2" color="text.secondary" sx={{ mt: .75 }}>Rank de habilidades para {profile.className}: prioridades da classe e níveis concedidos pela carta, com referência PvE/PvP. Expanda ou vire a carta para ver o cálculo.</Typography>}
         <Box component="ul" sx={{ display: "grid", gridTemplateColumns: view === "comparison" ? "1fr" : { xs: "1fr", md: "repeat(2,minmax(0,1fr))" }, alignItems: "start", gap: 1.5, p: 0, mt: 1.5 }}>
           {items.map((item) => <EquipmentCard key={item.slot} item={item} profile={profile} mode={resolveCardMode(mode, overrides, item.slot)} view={view} onMode={(value) => setOverrides((current) => ({ ...current, [item.slot]: value }))} />)}
         </Box>

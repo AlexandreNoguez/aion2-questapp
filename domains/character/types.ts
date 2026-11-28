@@ -54,7 +54,7 @@ export type EquipmentDetails = {
   soulBindRate: string | null;
   mainStats: EquipmentStat[];
   subStats: EquipmentStat[];
-  skills: { id: string; name: string; level: string }[];
+  skills: { id: string; name: string; level: string; icon?: string | null }[];
   stones: EquipmentStat[];
   fetchedAt: string;
 };

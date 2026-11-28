@@ -5,7 +5,8 @@ import { normalizeEquipmentDetails, normalizeProfile, normalizeSearch, safeImage
 import { createQueryCache } from "../domains/character/services/query-cache.ts";
 import { formatEquipmentStat, getGearReference, isCurrentBinding, parseGearMode } from "../domains/character/services/gear-reference.ts";
 import pvpSnapshot from "../domains/character/data/pvp-reference.json" with { type: "json" };
-import { calculateGearRating, rankFromScore } from "../domains/character/services/gear-rating.ts";
+import arcanaSnapshot from "../domains/character/data/arcana-reference.json" with { type: "json" };
+import { calculateGearRating, matchesArcanaSkill, rankFromScore } from "../domains/character/services/gear-rating.ts";
 import { parseEquipmentView, resolveCardMode } from "../domains/character/services/equipment-view.ts";
 import { requestEquipmentDetails } from "../domains/character/services/equipment-client.ts";
 
@@ -138,11 +139,11 @@ test("uses actual class and equipment slot, preserving differences between class
   assert.deepEqual(getGearReference("Templar", 13), getGearReference("Templar", 14));
 });
 
-test("does not invent recommendations for unknown classes, runes, belts or Arcanas", () => {
+test("does not invent recommendations for unknown classes, runes, belts or unsupported slots", () => {
   assert.equal(getGearReference("Unknown", 1).status, "unknown-class");
   assert.equal(getGearReference("__proto__", 1).status, "unknown-class");
   assert.equal(getGearReference("constructor", 1).classLabel, "constructor");
-  for (const slot of [17, 22, 23, 24, 41, 42, 45, 99]) {
+  for (const slot of [17, 22, 23, 24, 46, 99]) {
     assert.equal(getGearReference("Templar", slot).status, "unknown-slot");
     assert.deepEqual(getGearReference("Templar", slot).options, []);
   }
@@ -208,7 +209,7 @@ test("all nine PvP classes have independent, valid references for the supported 
     }
   }
   assert.equal(getGearReference("Unknown", 1, "pvp").status, "unknown-class");
-  assert.deepEqual(getGearReference("Templar", 41, "pvp").options, []);
+  assert.deepEqual(getGearReference("Templar", 46, "pvp").options, []);
   assert.deepEqual(getGearReference("Templar", 11, "pvp"), getGearReference("Templar", 12, "pvp"));
 });
 
@@ -249,7 +250,7 @@ test("full affinity reaches BiS while unsupported slots and failed data stay unr
   assert.equal(calculateGearRating(details, guide).rank.label, "BiS");
   assert.equal(calculateGearRating(details, guide).score, 100);
   assert.equal(calculateGearRating(null, guide), null);
-  assert.equal(calculateGearRating(details, getGearReference("Templar", 41)), null);
+  assert.equal(calculateGearRating(details, getGearReference("Templar", 17)), null);
   assert.equal(calculateGearRating(details, getGearReference("Unknown", 1)), null);
   details.subStats[0].value = "not-a-number";
   assert.equal(calculateGearRating(details, guide), null);
@@ -265,6 +266,93 @@ test("a gear rank changes with its PvE/PvP reference and excludes zero rolls", (
   assert.equal(pve.rank.label, "D");
   assert.equal(pvp.matched, 1);
   assert.ok(pvp.score > pve.score);
+});
+
+function arcanaDetails(skills, extra = {}) {
+  return normalizeEquipmentDetails(officialItemSchema.parse({ id: 1, name: "Test Arcana", subSkills: skills, ...extra }));
+}
+
+test("all five Arcana slots use independent class and mode references with valid sample counts", () => {
+  assert.equal(arcanaSnapshot.checkedDate, "2026-11-27");
+  for (const [className, modes] of Object.entries(arcanaSnapshot.classes)) {
+    for (const mode of ["pve", "pvp"]) {
+      const guide = getGearReference(className, 41, mode);
+      assert.equal(guide.kind, "skills");
+      assert.equal(guide.status, "available");
+      assert.equal(guide.source.label, "Cielui");
+      assert.equal(guide.sampleSize, modes[mode].sampleSize);
+      for (let i = 0; i < guide.options.length; i++) {
+        const option = guide.options[i];
+        assert.ok(option.name && option.iconKey && option.share > 0 && option.share <= 100);
+        assert.equal(option.share, modes[mode].skills[i].count / modes[mode].sampleSize * 100);
+        if (i > 0) assert.ok(guide.options[i - 1].share >= option.share);
+      }
+      for (const slot of [42, 43, 44, 45]) assert.deepEqual(getGearReference(className, slot, mode), guide);
+    }
+  }
+  assert.notDeepEqual(getGearReference("Templar", 41).options, getGearReference("Ranger", 41).options);
+  assert.notDeepEqual(getGearReference("Templar", 41).options, getGearReference("Templar", 41, "pvp").options);
+  for (const className of ["Unknown", "constructor", "__proto__"]) assert.equal(getGearReference(className, 41).status, "unknown-class");
+});
+
+test("Arcana affinity increases with skill levels and uses the fixed four-line benchmark", () => {
+  const guide = getGearReference("Templar", 41);
+  const priorities = guide.options.slice(0, 4);
+  const skills = (level) => priorities.map((option, id) => ({ id, name: option.name, level }));
+  const full = calculateGearRating(arcanaDetails(skills(4)), guide);
+  assert.equal(full.kind, "skills");
+  assert.equal(full.score, 100);
+  assert.equal(full.rank.label, "BiS");
+  assert.equal(full.matched, 4);
+  assert.equal(calculateGearRating(arcanaDetails(skills(2)), guide).score, 50);
+  assert.equal(calculateGearRating(arcanaDetails(skills(0)), guide).score, 0);
+  assert.equal(calculateGearRating(arcanaDetails(skills(0)), guide).matched, 0);
+  assert.equal(calculateGearRating(arcanaDetails(skills(9)), guide).score, 100);
+  const single = arcanaDetails([skills(4)[0]]);
+  assert.ok(calculateGearRating(single, guide).score < 100);
+  const common = arcanaDetails([{ id: 1, name: "Judgment", level: 4 }]);
+  assert.notEqual(calculateGearRating(common, guide).score, calculateGearRating(common, getGearReference("Templar", 41, "pvp")).score);
+});
+
+test("Arcana matching handles source names, punctuation and official icons across languages", () => {
+  const guide = getGearReference("Templar", 41);
+  const option = guide.options[0];
+  const global = arcanaDetails([{ id: 1, name: `  ${option.name.toUpperCase()}  `, level: "+3" }]);
+  const source = arcanaDetails([{ id: 1, name: option.aliases[1], level: 3 }]);
+  assert.deepEqual(calculateGearRating(global, guide), calculateGearRating(source, guide));
+  assert.equal(matchesArcanaSkill({ name: "Triniel’s Dagger" }, { name: "Triniel's Dagger" }), true);
+  const withIcon = arcanaDetails([{ id: 1, name: "Localized name", level: 3, icon: `https://assets.playnccdn.com/static/${option.iconKey.toUpperCase()}.png` }]);
+  assert.deepEqual(calculateGearRating(withIcon, guide), calculateGearRating(source, guide));
+  const unsafe = arcanaDetails([{ id: 1, name: "Unknown", level: 3, icon: `https://untrusted.example/${option.iconKey}.png` }]);
+  assert.equal(unsafe.skills[0].icon, null);
+  assert.equal(calculateGearRating(unsafe, guide), null);
+});
+
+test("Arcana duplicate skills count once and stats or stones never inflate the skill score", () => {
+  const guide = getGearReference("Templar", 41);
+  const name = guide.options[0].name;
+  const single = arcanaDetails([{ id: 1, name, level: 3 }]);
+  const duplicate = arcanaDetails([{ id: 1, name, level: 1 }, { id: 2, name, level: 3 }], {
+    mainStats: [{ id: "STR", name: "Might", value: 9999 }],
+    subStats: [{ id: "INT", name: "Intelligence", value: 9999 }],
+    magicStoneStat: [{ id: "INT", name: "Intelligence", value: 9999 }],
+  });
+  assert.deepEqual(calculateGearRating(single, guide), calculateGearRating(duplicate, guide));
+  assert.equal(calculateGearRating(single, guide).matched, 1);
+});
+
+test("Arcana unknown skills, unsupported classes and invalid levels remain unranked", () => {
+  const guide = getGearReference("Templar", 41);
+  const name = guide.options[0].name;
+  assert.equal(calculateGearRating(null, guide), null);
+  assert.equal(calculateGearRating(arcanaDetails([]), guide), null);
+  assert.equal(calculateGearRating(arcanaDetails([{ id: 1, name, level: 4 }]), getGearReference("Unknown", 41)), null);
+  for (const level of ["invalid", "-1", "1.5", "Infinity", "4%", ""]) {
+    assert.equal(calculateGearRating(arcanaDetails([{ id: 1, name, level }]), guide), null, `Invalid level: ${level}`);
+  }
+  assert.equal(calculateGearRating(arcanaDetails([{ id: 1, name, level: 4 }, { id: 2, name: "Unknown translation", level: 2 }]), guide), null);
+  const tooMany = guide.options.slice(0, 5).map((option, id) => ({ id, name: option.name, level: 4 }));
+  assert.equal(calculateGearRating(arcanaDetails(tooMany), guide), null);
 });
 
 test("view preferences recover safely and a card override does not change other slots", () => {

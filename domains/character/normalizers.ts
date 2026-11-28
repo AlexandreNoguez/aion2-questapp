@@ -79,7 +79,7 @@ export function normalizeEquipmentDetails(item: z.infer<typeof officialItemSchem
   return {
     id: item.id, name: item.name, category: item.categoryName ?? null, itemLevel: item.level ?? null,
     soulBindRate: item.soulBindRate ?? null, mainStats: normalizeStats(item.mainStats),
-    subStats: normalizeStats(item.subStats), skills: item.subSkills ?? [], stones: normalizeStats(item.magicStoneStat),
+    subStats: normalizeStats(item.subStats), skills: (item.subSkills ?? []).map((skill) => ({ ...skill, icon: safeImage(skill.icon) })), stones: normalizeStats(item.magicStoneStat),
     fetchedAt: new Date().toISOString(),
   };
 }

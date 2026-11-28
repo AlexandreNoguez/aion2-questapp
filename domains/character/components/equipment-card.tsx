@@ -66,7 +66,7 @@ export function EquipmentCard({ item, profile, mode, view, onMode }: Props) {
       {view === "grid" && <Collapse in={expanded} unmountOnExit><Box id={`${id}-details`} sx={{ px: 2, pb: 2.5 }}><EquipmentPanel item={item} className={profile.className} mode={mode} details={state.details} state={state} /></Box></Collapse>}
       {view === "comparison" && <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(0,1fr) minmax(0,1fr)" }, borderTop: "1px solid", borderColor: "divider" }}>
         <Box sx={{ p: { xs: 2, md: 3 }, minWidth: 0 }}><Chip size="small" label="Equipado agora" sx={{ mb: 2 }} /><EquipmentStats {...state} /></Box>
-        <Box sx={{ p: { xs: 2, md: 3 }, minWidth: 0, bgcolor: "rgba(75,214,208,.035)", borderLeft: { md: "1px solid" }, borderTop: { xs: "1px solid", md: 0 }, borderColor: "divider" }}><Chip size="small" label="Atributos desejados" color="primary" variant="outlined" sx={{ mb: 2 }} /><EquipmentRecommendations item={item} className={profile.className} mode={mode} details={state.details} /></Box>
+        <Box sx={{ p: { xs: 2, md: 3 }, minWidth: 0, bgcolor: "rgba(75,214,208,.035)", borderLeft: { md: "1px solid" }, borderTop: { xs: "1px solid", md: 0 }, borderColor: "divider" }}><Chip size="small" label={guide.kind === "skills" ? "Habilidades desejadas" : "Atributos desejados"} color="primary" variant="outlined" sx={{ mb: 2 }} /><EquipmentRecommendations item={item} className={profile.className} mode={mode} details={state.details} /></Box>
       </Box>}
       {view === "flip" && <Box sx={{ px: 2, pb: 2 }}>
         <Box sx={{ perspective: "1200px" }}>
@@ -75,7 +75,7 @@ export function EquipmentCard({ item, profile, mode, view, onMode }: Props) {
             <Box id={`${id}-back`} aria-hidden={!flipped} inert={!flipped} sx={{ gridArea: "1 / 1", minWidth: 0, transform: "rotateY(180deg)", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", p: 2, borderRadius: 2, border: "1px solid rgba(75,214,208,.3)", bgcolor: "#102732" }}><EquipmentRecommendations item={item} className={profile.className} mode={mode} details={state.details} /></Box>
           </Box>
         </Box>
-        <Button fullWidth variant="outlined" startIcon={<RotateCw size={16} />} onClick={() => setFlipped((value) => !value)} aria-pressed={flipped} aria-controls={`${id}-front ${id}-back`} sx={{ mt: 2 }}>{flipped ? "Voltar ao equipamento" : "Virar: ver atributos desejados"}</Button>
+        <Button fullWidth variant="outlined" startIcon={<RotateCw size={16} />} onClick={() => setFlipped((value) => !value)} aria-pressed={flipped} aria-controls={`${id}-front ${id}-back`} sx={{ mt: 2 }}>{flipped ? "Voltar ao equipamento" : guide.kind === "skills" ? "Virar: ver habilidades desejadas" : "Virar: ver atributos desejados"}</Button>
       </Box>}
     </Paper>
   </Box>;

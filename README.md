@@ -131,9 +131,37 @@ ou ganho estimado. A marcação **Na gravação atual** considera somente as lin
 de gravação da peça, sem confundir atributos base ou pedras com gravações.
 A referência não separa funções de cura/tanque/dano, não considera limites pessoais
 de atributos e pode diferir do patch Global. A disponibilidade de cada opção
-depende do item. Slots sem referência validada, incluindo cinto, runas, amuleto e
-Arcanas, mostram os dados reais sem inventar prioridades. Avaliação completa
+depende do item. Slots sem referência validada, incluindo cinto, runas e amuleto,
+mostram os dados reais sem inventar prioridades. Avaliação completa
 de poder do gear e cálculos de reroll ainda não estão disponíveis.
+
+As **Arcanas (cartas)** dos slots 41 a 45 possuem rank de afinidade de habilidades
+por classe, separado por **PvE/PvP**, nos três layouts. A nota usa a frequência
+das habilidades na referência e o bônus de nível concedido pela carta, até +4.
+Como base fixa de 100%, usa as quatro maiores prioridades da classe em +4;
+essa base não garante uma combinação possível no slot nem representa uma build
+ótima. Habilidades repetidas contam uma vez, usando o maior bônus. As mesmas
+faixas D a BiS* e o destaque dourado de S em diante são usados nas cartas.
+
+A referência está em `domains/character/data/arcana-reference.json`, com dados
+agregados do [Cielui](https://cielui.com/stats/stigma) consultados em **27/11/2026**,
+para nove classes e dois modos. Os pesos são `count / sampleCount` de cada
+classe/modo: ativas vêm de `skillBreaks.active[20]`; passivas são as entradas
+com ícone `Passive` em `stigma20`. Não se inferem frequências de skills ausentes.
+Os nomes globais foram relacionados pelos ícones nas tabelas públicas do
+[Xtopolis PvE](https://aion.xtopolis.com/meta/pve/) e
+[PvP](https://aion.xtopolis.com/meta/pvp/); nomes sem correspondência preservam
+o coreano da fonte. O app confere nome global, nome original ou ícone oficial,
+quando informado pelo armory. Uma habilidade sem correspondência deixa a
+carta sem nota, em vez de presumir afinidade zero.
+
+O rank das cartas não inclui conjuntos, atributos, pedras, o nível final das
+habilidades na build ou desbloqueios de especialização. As prioridades são da
+classe, sem filtrar a disponibilidade por tipo de carta, e podem diferir do
+patch Global e da função de tanque/cura/dano. BiS* significa afinidade com a
+base de comparação. Não há consultas ao Cielui durante o uso, dados individuais
+no snapshot ou atualização automática. Para atualizar manualmente e revisar o
+snapshot: `node scripts/update-arcana-reference.mjs AAAA-MM-DD`.
 
 O código fica em `domains/character`, com rotas em `app/api/characters` e página em
 `app/(dashboard)/personagem`. O plano está em

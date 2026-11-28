@@ -5,6 +5,7 @@ import { Alert, Box, Button, Chip, Collapse, Divider, LinearProgress, Link, Stac
 import { Check } from "lucide-react";
 import { formatEquipmentStat, getGearReference, isCurrentBinding } from "../services/gear-reference";
 import type { EquipmentDetails, EquipmentItem, EquipmentStat, GearMode } from "../types";
+import { ArcanaRecommendations } from "./arcana-recommendations";
 
 export type EquipmentState = { details: EquipmentDetails | null; loading: boolean; error: string | null; retry: () => void };
 
@@ -43,6 +44,7 @@ type RecommendationProps = { item: EquipmentItem; className: string; mode: GearM
 
 export function EquipmentRecommendations({ item, className, mode, details }: RecommendationProps) {
   const guide = getGearReference(className, item.slot, mode);
+  if (guide.kind === "skills") return <ArcanaRecommendations guide={guide} details={details} />;
   const modeLabel = mode === "pve" ? "PvE" : "PvP";
   return (
     <Box>

@@ -80,7 +80,7 @@ export const officialItemSchema = z.object({
   categoryName: z.string().nullish(), level: z.number().nullish(), soulBindRate: statValueSchema.nullish(),
   mainStats: z.array(officialItemStatSchema).nullish(),
   subStats: z.array(officialItemStatSchema).nullish(),
-  subSkills: z.array(z.object({ id: statValueSchema, name: z.string(), level: statValueSchema })).nullish(),
+  subSkills: z.array(z.object({ id: statValueSchema, name: z.string(), level: statValueSchema, icon: imageSchema })).nullish(),
   magicStoneStat: z.array(officialItemStatSchema).nullish(),
 }).refine((item) => item.mainStats !== undefined || item.subStats !== undefined || item.subSkills !== undefined, {
   message: "Item attributes are missing from the armory response.",
