@@ -9,6 +9,7 @@ export const PLAYER_CLASSES: PlayerClass[] = [
   { id: "spiritmaster", label: "Espiritualista", role: "Invocação e controle" },
   { id: "cleric", label: "Clérigo", role: "Cura e suporte" },
   { id: "chanter", label: "Encantador", role: "Suporte versátil" },
+  { id: "brawler", label: "Brawler", role: "Dano corpo a corpo com manoplas" },
 ];
 
 export const DEFAULT_PLAYER_CLASS = "assassin" as const;

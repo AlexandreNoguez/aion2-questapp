@@ -3,7 +3,18 @@ export type GameContentId =
   | "chefes"
   | "shugo-festa"
   | "invasao-dimensional"
-  | "abismo-e-cerco";
+  | "abismo-e-cerco"
+  | "cradle-of-nihility"
+  | "dying-dramatas-nest"
+  | "submerged-life-temple"
+  | "progressao-season-2"
+  | "outland"
+  | "abismo-intermediario"
+  | "housing"
+  | "hall-of-illusion"
+  | "azure-breath-island"
+  | "chalice-of-muspel"
+  | "mirror-of-scarlet-desire";
 
 type ScheduleBase = {
   id: string;
@@ -29,7 +40,9 @@ export type GameContent = {
   title: string;
   eyebrow: string;
   summary: string;
-  category: "Evento" | "Chefe" | "PvP" | "Sistema";
+  category: "Evento" | "Chefe" | "PvP" | "PvE" | "Sistema";
+  release?: { date: string; status: "live" | "announced" };
+  requirements?: string[];
   minimumLevel?: number;
   location?: string;
   schedule: ScheduleRule[];
@@ -39,6 +52,7 @@ export type GameContent = {
   warnings?: string[];
   region: "Global · América do Sul";
   lastVerifiedAt: string;
+  scheduleVerifiedAt?: string;
   sources: ContentSource[];
 };
 

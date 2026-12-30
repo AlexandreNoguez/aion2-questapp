@@ -143,7 +143,7 @@ test("does not invent recommendations for unknown classes, runes, belts or unsup
   assert.equal(getGearReference("Unknown", 1).status, "unknown-class");
   assert.equal(getGearReference("__proto__", 1).status, "unknown-class");
   assert.equal(getGearReference("constructor", 1).classLabel, "constructor");
-  for (const slot of [17, 22, 23, 24, 46, 99]) {
+  for (const slot of [17, 22, 23, 24, 47, 99]) {
     assert.equal(getGearReference("Templar", slot).status, "unknown-slot");
     assert.deepEqual(getGearReference("Templar", slot).options, []);
   }
@@ -209,7 +209,7 @@ test("all nine PvP classes have independent, valid references for the supported 
     }
   }
   assert.equal(getGearReference("Unknown", 1, "pvp").status, "unknown-class");
-  assert.deepEqual(getGearReference("Templar", 46, "pvp").options, []);
+  assert.deepEqual(getGearReference("Templar", 47, "pvp").options, []);
   assert.deepEqual(getGearReference("Templar", 11, "pvp"), getGearReference("Templar", 12, "pvp"));
 });
 
@@ -272,7 +272,7 @@ function arcanaDetails(skills, extra = {}) {
   return normalizeEquipmentDetails(officialItemSchema.parse({ id: 1, name: "Test Arcana", subSkills: skills, ...extra }));
 }
 
-test("all five Arcana slots use independent class and mode references with valid sample counts", () => {
+test("all six Arcana slots use independent class and mode references with valid sample counts", () => {
   assert.equal(arcanaSnapshot.checkedDate, "2026-11-27");
   for (const [className, modes] of Object.entries(arcanaSnapshot.classes)) {
     for (const mode of ["pve", "pvp"]) {
@@ -287,12 +287,34 @@ test("all five Arcana slots use independent class and mode references with valid
         assert.equal(option.share, modes[mode].skills[i].count / modes[mode].sampleSize * 100);
         if (i > 0) assert.ok(guide.options[i - 1].share >= option.share);
       }
-      for (const slot of [42, 43, 44, 45]) assert.deepEqual(getGearReference(className, slot, mode), guide);
+      for (const slot of [42, 43, 44, 45, 46]) assert.deepEqual(getGearReference(className, slot, mode), guide);
     }
   }
   assert.notDeepEqual(getGearReference("Templar", 41).options, getGearReference("Ranger", 41).options);
   assert.notDeepEqual(getGearReference("Templar", 41).options, getGearReference("Templar", 41, "pvp").options);
   for (const className of ["Unknown", "constructor", "__proto__"]) assert.equal(getGearReference(className, 41).status, "unknown-class");
+});
+
+test("Brawler resolves the existing Fighter reference for both modes and the sixth Arcana", () => {
+  for (const mode of ["pve", "pvp"]) {
+    for (const slot of [1, 8, 46]) {
+      assert.deepEqual(getGearReference("Brawler", slot, mode), getGearReference("Fighter", slot, mode));
+      assert.equal(getGearReference("Brawler", slot, mode).classLabel, "Brawler");
+    }
+  }
+});
+
+test("normalizes Season 2 Heroic equipment and the sixth Arcana without losing their slots", () => {
+  const gear = officialEquipmentSchema.parse({ equipment: { equipmentList: [
+    { ...item, slotPos: 46, slotPosName: "Arcana6", grade: "Unique" },
+    { ...item, slotPos: 1, slotPosName: "MainHand", grade: "Heroic" },
+  ] } });
+  const profile = normalizeProfile(officialInfoSchema.parse({ ...info, profile: { ...info.profile, className: "Brawler" } }), gear, identity);
+  assert.equal(profile.className, "Brawler");
+  assert.equal(profile.equipment[0].grade, "Heroic");
+  assert.equal(profile.equipment[1].slot, 46);
+  assert.equal(profile.equipment[1].slotName, "Arcana 6 · Scales");
+  assert.equal(profile.equipment[1].group, "arcana");
 });
 
 test("Arcana affinity increases with skill levels and uses the fixed four-line benchmark", () => {

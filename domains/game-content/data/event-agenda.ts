@@ -19,9 +19,7 @@ const EVENT_PRESENTATION: { scheduleId: string; imagePath: string | null }[] = [
 ];
 
 // Títulos e horários vêm do catálogo existente, sem duplicar as regras.
-export const AGENDA_EVENTS: AgendaEvent[] = EVENT_PRESENTATION.map(({ scheduleId, imagePath }) => {
-  const content = GAME_CONTENT.find((entry) => entry.schedule.some((rule) => rule.id === scheduleId));
-  const rule = content?.schedule.find((entry) => entry.id === scheduleId);
-  if (!content || !rule) throw new Error(`Evento da agenda não encontrado: ${scheduleId}`);
+export const AGENDA_EVENTS: AgendaEvent[] = GAME_CONTENT.flatMap((content) => content.schedule.map((rule) => {
+  const imagePath = EVENT_PRESENTATION.find((entry) => entry.scheduleId === rule.id)?.imagePath ?? null;
   return { id: rule.id, title: rule.title, category: content.category, href: `/conteudos/${content.id}`, imagePath, rule };
-});
+}));

@@ -3,6 +3,7 @@ import type { EventAgendaModel } from "../hooks/use-event-agenda";
 import type { AgendaFilters } from "../types";
 import { EventAgendaCard } from "./event-agenda-card";
 import { useEventNotifications } from "./event-notifications";
+import { SeasonCalendar } from "./season-calendar";
 
 type Props = EventAgendaModel;
 
@@ -12,6 +13,8 @@ export function EventAgenda({ events, filters, categories, total, hasActiveFilte
     <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }}>
       <Typography component="h1" sx={{ fontSize: { xs: 28, md: 36 }, fontWeight: 900, letterSpacing: "-.03em" }}>Agenda de eventos</Typography>
       <Typography color="text.secondary" sx={{ mt: 1 }}>Acompanhe a próxima ocorrência de cada evento. Horários em BRT (UTC−3).</Typography>
+      <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 1 }}>Os horários recorrentes mantêm a referência comunitária de 17/10/2026; confirme no calendário Global após a atualização. Novos conteúdos sem horário confirmado aparecem no calendário da temporada.</Typography>
+      <SeasonCalendar />
       <Paper component="section" aria-label="Avisos de eventos" variant="outlined" sx={{ mt: 3, p: 2 }}>
         <Typography fontWeight={800}>Avisos 10 minutos antes</Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>

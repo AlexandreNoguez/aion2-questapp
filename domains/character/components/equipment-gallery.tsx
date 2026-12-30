@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Box, Stack, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material";
+import { Alert, Box, Stack, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material";
 import { Columns2, LayoutGrid, RotateCw } from "lucide-react";
 import { useGearMode } from "../hooks/use-gear-mode";
 import { useEquipmentView } from "../hooks/use-equipment-view";
@@ -27,6 +27,7 @@ export function EquipmentGallery({ profile }: { profile: CharacterProfile }) {
     setOverrides({});
   };
   return <Box>
+    <Alert severity="info" sx={{ mb: 2 }}>Season 2: seis slots de Arcana, incluindo Scales. As notas de afinidade usam as amostras KR e as datas indicadas em cada referência; elas ainda não foram recalibradas para os ajustes Global de 16/12 e 23/12.</Alert>
     <Stack gap={2}>
       <Stack direction={{ xs: "column", sm: "row" }} gap={2} alignItems={{ xs: "flex-start", sm: "center" }} justifyContent="space-between">
         <Box><Typography component="h3" variant="subtitle1" fontWeight={850}>Visualização dos equipamentos</Typography><Typography variant="body2" color="text.secondary">Explore as peças, compare as prioridades ou vire os cards.</Typography></Box>

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Box, Button, Chip, Container, Paper, Stack, Typography } from "@mui/material";
 import { ArrowRight, Clock3, RefreshCw } from "lucide-react";
 import type { GameContentViewModel } from "../types";
+import { SeasonCalendar } from "./season-calendar";
+import { formatSeasonDate } from "../services/season-calendar";
 
 type Props = { contents: GameContentViewModel[] };
 
@@ -23,6 +25,7 @@ export function ContentOverview({ contents }: Props) {
         <Paper variant="outlined" sx={{ p: 2.25, borderColor: "divider", bgcolor: "rgba(13,27,39,.65)" }}><Stack direction="row" spacing={1.25} alignItems="center"><RefreshCw size={19} color="#96aebe" /><Box><Typography fontWeight={850}>Mercador Nuvem Negra</Typography><Typography variant="body2" color="text.secondary">Estoque renovado a cada 1 hora</Typography></Box></Stack></Paper>
       </Box>
 
+      <SeasonCalendar />
       <Box component="section" aria-labelledby="content-list-title" sx={{ mt: { xs: 4, md: 5 } }}>
         <Typography id="content-list-title" variant="h5" fontWeight={900}>Conteúdos em destaque</Typography>
         <Typography color="text.secondary" sx={{ mt: .75 }}>Escolha uma atividade para ver agenda, funcionamento e recomendações.</Typography>
@@ -36,6 +39,7 @@ export function ContentOverview({ contents }: Props) {
                   <Chip size="small" label={content.category} variant="outlined" sx={{ borderColor: "divider", color: "text.secondary" }} />
                 </Stack>
                 <Typography variant="body2" color="text.secondary" sx={{ mt: 1.25, lineHeight: 1.65 }}>{content.summary}</Typography>
+                {content.release && <Typography variant="caption" color={content.release.status === "live" ? "primary.main" : "secondary.main"} sx={{ mt: 1.5 }}>{content.release.status === "live" ? "Disponível desde" : "Previsto para"} {formatSeasonDate(content.release.date)}</Typography>}
                 {next && <Stack direction="row" spacing={.8} alignItems="center" sx={{ mt: 2, color: "primary.main" }}><Clock3 size={15} /><Typography variant="caption" fontWeight={800}>{next.title}: {next.nextLabel} · {next.countdownLabel}</Typography></Stack>}
                 <Button component={Link} href={`/conteudos/${content.id}`} endIcon={<ArrowRight size={16} />} sx={{ alignSelf: "flex-start", mt: "auto", pt: 2, px: 0 }}>Ver detalhes</Button>
               </Paper>

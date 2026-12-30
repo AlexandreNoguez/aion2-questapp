@@ -56,6 +56,10 @@ export const NAVIGATION_SECTIONS: NavigationSection[] = [
     items: [
       { label: "Visão geral", href: "/conteudos", icon: CircleGauge, exact: true },
       { label: "Agenda de eventos", href: "/agenda", icon: CalendarClock, exact: true },
+      { label: "Novidades da Season 2", href: "/conteudos/progressao-season-2", icon: BookOpenText },
+      { label: "Cradle of Nihility", href: "/conteudos/cradle-of-nihility", icon: Castle },
+      { label: "Dying Dramata’s Nest", href: "/conteudos/dying-dramatas-nest", icon: Castle },
+      { label: "Submerged Life Temple", href: "/conteudos/submerged-life-temple", icon: Castle },
       { label: "Fenda Espaço-Temporal", href: "/conteudos/fenda-espaco-temporal", icon: Repeat2 },
       { label: "Chefes", href: "/conteudos/chefes", icon: Swords },
       { label: "Shugo Festa", href: "/conteudos/shugo-festa", icon: PartyPopper },

@@ -38,6 +38,7 @@ const SLOT_LABELS: Record<string, string> = {
   Necklace: "Colar", Earring1: "Brinco 1", Earring2: "Brinco 2", Ring1: "Anel 1", Ring2: "Anel 2",
   Bracelet1: "Bracelete 1", Bracelet2: "Bracelete 2", Rune1: "Runa 1", Rune2: "Runa 2", Amulet: "Amuleto",
   Arcana1: "Arcana 1", Arcana2: "Arcana 2", Arcana3: "Arcana 3", Arcana4: "Arcana 4", Arcana5: "Arcana 5",
+  Arcana6: "Arcana 6 · Scales", Brooch: "Broche",
 };
 
 function equipmentGroup(slotName: string): EquipmentGroup {

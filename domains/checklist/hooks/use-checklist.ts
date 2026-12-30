@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { QUEST_GROUPS } from "../data/quests";
 import { DEFAULT_PLAYER_CLASS, PLAYER_CLASSES } from "../data/classes";
+import { useSeasonDate } from "../../game-content/hooks/use-season-date";
+import { getAvailableQuestGroups } from "../services/quest-availability";
 import type { ChecklistActions, ChecklistFilter, ChecklistPeriod, ChecklistViewModel, PlayerClassId } from "../types";
 
 const STORAGE_KEY = "aion2-checklist:v1";
@@ -34,6 +36,7 @@ function persistChecklist(completedIds: ReadonlySet<string>, playerClass: Player
 }
 
 export function useChecklist(activePeriod: ChecklistPeriod): { viewModel: ChecklistViewModel; actions: ChecklistActions } {
+  const today = useSeasonDate();
   const [filter, setFilter] = useState<ChecklistFilter>("all");
   const [completedIds, setCompletedIds] = useState<Set<string>>(new Set());
   const [playerClass, setPlayerClass] = useState<PlayerClassId>(DEFAULT_PLAYER_CLASS);
@@ -54,7 +57,7 @@ export function useChecklist(activePeriod: ChecklistPeriod): { viewModel: Checkl
     if (isHydrated) persistChecklist(completedIds, playerClass);
   }, [completedIds, isHydrated, playerClass]);
 
-  const allGroups = QUEST_GROUPS[activePeriod];
+  const allGroups = useMemo(() => getAvailableQuestGroups(QUEST_GROUPS[activePeriod], today), [activePeriod, today]);
   const allQuests = useMemo(() => allGroups.flatMap((group) => group.quests), [allGroups]);
   const summary = useMemo(() => {
     const completed = allQuests.filter((quest) => completedIds.has(quest.id)).length;

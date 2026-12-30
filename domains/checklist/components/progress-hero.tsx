@@ -25,7 +25,7 @@ export function ProgressHero({ period, summary, playerClass, onClassChange }: Pr
           <Typography component="h1" sx={{ mt: .5, fontSize: { xs: "2rem", sm: "3rem", md: "3.55rem" }, fontWeight: 800, lineHeight: .98, letterSpacing: "-.05em", maxWidth: 600 }}>
             Cada missão conta.<br /><Box component="span" sx={{ color: "primary.main" }}>Nenhum limite perdido.</Box>
           </Typography>
-          <Typography color="text.secondary" sx={{ mt: 2, maxWidth: 540, lineHeight: 1.65 }}>Semana de 14 a 20 de outubro de 2026. Confirme sempre os contadores no cliente do jogo.</Typography>
+          <Typography color="text.secondary" sx={{ mt: 2, maxWidth: 540, lineHeight: 1.65 }}>Rotina revisada para a Season 2 Global. Confirme os contadores e a disponibilidade das campanhas no cliente do jogo.</Typography>
         </Box>
         <Box sx={{ minWidth: { md: 240 }, alignSelf: { md: "flex-end" } }}>
           <Stack direction="row" alignItems="flex-end" spacing={1} mb={1.5}><Typography sx={{ fontSize: "3.6rem", lineHeight: .85, fontWeight: 800, letterSpacing: "-.06em" }}>{summary.percentage}</Typography><Typography sx={{ mb: .4, color: "primary.main", fontWeight: 800 }}>%</Typography></Stack>

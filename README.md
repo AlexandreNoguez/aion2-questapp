@@ -2,7 +2,20 @@
 
 Companion responsivo para AION 2, com consulta de personagem e equipamentos, checklist e agenda de atividades. O progresso do checklist e o personagem favorito são salvos somente no `localStorage` do navegador.
 
-O usuário também pode selecionar uma das oito classes disponíveis no AION 2 Global; a preferência fica salva junto com o checklist.
+O usuário também pode selecionar uma das nove classes disponíveis no AION 2 Global, incluindo Brawler; a preferência fica salva junto com o checklist.
+
+## Season 2 Global / América do Sul
+
+Conteúdo revisado em **29/12/2026**, com base nas atualizações Global de 16/12 e
+23/12 e na prévia da temporada. A revisão cobre catálogo, agenda, checklist,
+classes e equipamentos. Detalhes, fontes e pontos que exigem nova conferência
+estão em [docs/season-2.md](docs/season-2.md).
+
+Campanhas com prazo ficam em `domains/game-content/data/season-2.ts` e alimentam
+a agenda e o checklist. Datas usam BRT; no dia de encerramento, a interface pede
+conferência da manutenção. No dia seguinte, a tarefa sai do checklist sem apagar
+suas marcações. Conteúdos futuros permanecem como previstos até revisão manual.
+Para validar essas regras: `npm run test:season`.
 
 ## Rodar localmente
 
@@ -135,7 +148,7 @@ depende do item. Slots sem referência validada, incluindo cinto, runas e amulet
 mostram os dados reais sem inventar prioridades. Avaliação completa
 de poder do gear e cálculos de reroll ainda não estão disponíveis.
 
-As **Arcanas (cartas)** dos slots 41 a 45 possuem rank de afinidade de habilidades
+As **Arcanas (cartas)** dos slots 41 a 46, incluindo Scales da Season 2, possuem rank de afinidade de habilidades
 por classe, separado por **PvE/PvP**, nos três layouts. A nota usa a frequência
 das habilidades na referência e o bônus de nível concedido pela carta, até +4.
 Como base fixa de 100%, usa as quatro maiores prioridades da classe em +4;

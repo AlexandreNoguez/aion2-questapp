@@ -8,7 +8,8 @@ export type PlayerClassId =
   | "sorcerer"
   | "spiritmaster"
   | "cleric"
-  | "chanter";
+  | "chanter"
+  | "brawler";
 
 export type PlayerClass = {
   id: PlayerClassId;
@@ -16,7 +17,7 @@ export type PlayerClass = {
   role: string;
 };
 
-export type Quest = { id: string; title: string; scope?: string; note?: string };
+export type Quest = { id: string; title: string; scope?: string; note?: string; startsOn?: string; endsOn?: string };
 export type QuestGroup = { id: string; title?: string; eyebrow?: string; quests: Quest[] };
 export type PeriodSummary = { total: number; completed: number; pending: number; percentage: number };
 

@@ -26,7 +26,7 @@ const PVP_STAT_NAMES: Record<string, string> = {
 };
 const LABELS: Record<string, string> = {
   gladiator: "Gladiador", templar: "Templário", assassin: "Assassino", ranger: "Ranger",
-  sorcerer: "Feiticeiro", spiritmaster: "Espiritualista", cleric: "Clérigo", chanter: "Encantador", fighter: "Fighter",
+  sorcerer: "Feiticeiro", spiritmaster: "Espiritualista", cleric: "Clérigo", chanter: "Encantador", fighter: "Brawler",
 };
 const SLOTS: Record<number, string> = {
   1: "Weapon", 2: "Guard", 3: "Helmet", 4: "Shoulders", 5: "Torso", 6: "Pants", 7: "Gloves", 8: "Boots",
@@ -42,9 +42,10 @@ export function parseGearMode(value: unknown): GearMode {
 }
 
 export function getGearReference(className: string, slot: number, mode: GearMode = "pve") {
-  const key = className.toLowerCase().replace(/[\s_-]/g, "");
+  const normalized = className.toLowerCase().replace(/[\s_-]/g, "");
+  const key = normalized === "brawler" ? "fighter" : normalized;
   const label = Object.hasOwn(LABELS, key) ? LABELS[key] : className;
-  if (slot >= 41 && slot <= 45 && Number.isInteger(slot)) {
+  if (slot >= 41 && slot <= 46 && Number.isInteger(slot)) {
     const source = Object.hasOwn(arcanaClasses, key) ? arcanaClasses[key][mode] : undefined;
     return {
       kind: "skills" as const, mode, classLabel: label, sampleSize: source?.sampleSize ?? null,

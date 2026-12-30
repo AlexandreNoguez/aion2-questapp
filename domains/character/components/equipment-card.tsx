@@ -11,7 +11,7 @@ import { EquipmentPanel, EquipmentRecommendations, EquipmentStats } from "./equi
 import { GearProgress, GearRank } from "./gear-rank";
 
 const GRADES: Record<string, string> = {
-  Common: "Comum", Rare: "Raro", Legend: "Lendário", Unique: "Único", Epic: "Épico", Special: "Especial",
+  Common: "Comum", Rare: "Raro", Legend: "Lendário", Unique: "Único", Epic: "Épico", Heroic: "Heroico", Special: "Especial",
 };
 
 type Props = { item: EquipmentItem; profile: CharacterProfile; mode: GearMode; view: EquipmentView; onMode: (mode: GearMode) => void };

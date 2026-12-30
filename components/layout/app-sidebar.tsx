@@ -129,4 +129,3 @@ export function AppSidebar({ viewModel, actions }: Props) {
     </>
   );
 }
-

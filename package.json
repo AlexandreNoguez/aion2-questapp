@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "eslint . --ignore-pattern .next",
     "test:character": "node --experimental-strip-types --test tests/character.test.mjs",
+    "test:season": "node --experimental-strip-types --test tests/season.test.mjs",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {

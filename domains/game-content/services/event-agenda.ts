@@ -34,7 +34,7 @@ export function parseAgendaFilters(value: unknown): AgendaFilters {
   const stored = value as Record<string, unknown>;
   return {
     search: typeof stored.search === "string" ? stored.search : DEFAULT_AGENDA_FILTERS.search,
-    category: stored.category === "all" || stored.category === "Evento" || stored.category === "Chefe" || stored.category === "PvP" || stored.category === "Sistema" ? stored.category : DEFAULT_AGENDA_FILTERS.category,
+    category: stored.category === "all" || stored.category === "Evento" || stored.category === "Chefe" || stored.category === "PvP" || stored.category === "PvE" || stored.category === "Sistema" ? stored.category : DEFAULT_AGENDA_FILTERS.category,
     schedule: stored.schedule === "all" || stored.schedule === "scheduled" || stored.schedule === "respawn" ? stored.schedule : DEFAULT_AGENDA_FILTERS.schedule,
     sort: stored.sort === "default" || stored.sort === "next" || stored.sort === "name" ? stored.sort : DEFAULT_AGENDA_FILTERS.sort,
   };
